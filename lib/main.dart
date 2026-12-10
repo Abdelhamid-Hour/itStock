@@ -1,0 +1,92 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import 'config/env.dart';
+import 'providers/stock_provider.dart';
+import 'screens/assignments_screen.dart';
+import 'screens/dashboard_screen.dart';
+import 'screens/inventory_screen.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Env.load();
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => StockProvider()..loadAll(),
+      child: const ITStockApp(),
+    ),
+  );
+}
+
+/// Root widget configuring Material 3 theme and main navigation shell.
+class ITStockApp extends StatelessWidget {
+  const ITStockApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'ITStock',
+      theme: ThemeData(
+        colorSchemeSeed: Colors.indigo,
+        useMaterial3: true,
+      ),
+      home: const MainShell(),
+    );
+  }
+}
+
+/// Primary bottom navigation shell switching between the three top-level tabs.
+class MainShell extends StatefulWidget {
+  const MainShell({super.key});
+
+  @override
+  State<MainShell> createState() => _MainShellState();
+}
+
+class _MainShellState extends State<MainShell> {
+  // 1. STATE
+  int _selectedIndex = 0;
+
+  static const List<Widget> _screens = [
+    DashboardScreen(),
+    InventoryScreen(),
+    AssignmentsScreen(),
+  ];
+
+  // 2. ACTIONS
+  void _onTabSelected(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
+  // 3. UI BUILD
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: _screens[_selectedIndex],
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _selectedIndex,
+        onDestinationSelected: _onTabSelected,
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.dashboard_outlined),
+            selectedIcon: Icon(Icons.dashboard),
+            label: 'Tableau de bord',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.inventory_2_outlined),
+            selectedIcon: Icon(Icons.inventory_2),
+            label: 'Inventaire',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.assignment_outlined),
+            selectedIcon: Icon(Icons.assignment),
+            label: 'Affectations',
+          ),
+        ],
+      ),
+    );
+  }
+}

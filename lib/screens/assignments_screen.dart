@@ -8,7 +8,9 @@ import '../providers/stock_provider.dart';
 
 /// Assignments screen to create new equipment loans and record returns.
 class AssignmentsScreen extends StatefulWidget {
-  const AssignmentsScreen({super.key});
+  final Widget? drawer;
+
+  const AssignmentsScreen({super.key, this.drawer});
 
   @override
   State<AssignmentsScreen> createState() => _AssignmentsScreenState();
@@ -94,6 +96,7 @@ class _AssignmentsScreenState extends State<AssignmentsScreen> {
     final stock = context.watch<StockProvider>();
 
     return Scaffold(
+      drawer: widget.drawer,
       appBar: AppBar(
         title: const Text('Affectations'),
         actions: [

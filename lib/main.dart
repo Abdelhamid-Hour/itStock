@@ -6,6 +6,7 @@ import 'providers/stock_provider.dart';
 import 'screens/assignments_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/inventory_screen.dart';
+import 'widgets/app_drawer.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -48,12 +49,6 @@ class _MainShellState extends State<MainShell> {
   // 1. STATE
   int _selectedIndex = 0;
 
-  static const List<Widget> _screens = [
-    DashboardScreen(),
-    InventoryScreen(),
-    AssignmentsScreen(),
-  ];
-
   // 2. ACTIONS
   void _onTabSelected(int index) {
     setState(() {
@@ -64,8 +59,18 @@ class _MainShellState extends State<MainShell> {
   // 3. UI BUILD
   @override
   Widget build(BuildContext context) {
+    final drawer = AppDrawer(
+      selectedIndex: _selectedIndex,
+      onSelectTab: _onTabSelected,
+    );
+    final screens = [
+      DashboardScreen(drawer: drawer),
+      InventoryScreen(drawer: drawer),
+      AssignmentsScreen(drawer: drawer),
+    ];
+
     return Scaffold(
-      body: _screens[_selectedIndex],
+      body: screens[_selectedIndex],
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
         onDestinationSelected: _onTabSelected,

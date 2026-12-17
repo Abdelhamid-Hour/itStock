@@ -9,7 +9,9 @@ import 'equipment_form_screen.dart';
 
 /// Dashboard screen showing real-time equipment availability and category totals.
 class DashboardScreen extends StatelessWidget {
-  const DashboardScreen({super.key});
+  final Widget? drawer;
+
+  const DashboardScreen({super.key, this.drawer});
 
   // 2. ACTIONS
   Future<void> _refresh(BuildContext context) async {
@@ -30,8 +32,23 @@ class DashboardScreen extends StatelessWidget {
     final stock = context.watch<StockProvider>();
 
     return Scaffold(
+      drawer: drawer,
       appBar: AppBar(
-        title: const Text('Tableau de bord'),
+        title: Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Image.asset(
+                'assets/images/itstock_logo.png',
+                width: 28,
+                height: 28,
+                fit: BoxFit.cover,
+              ),
+            ),
+            const SizedBox(width: 10),
+            const Text('Tableau de bord'),
+          ],
+        ),
         actions: [
           IconButton(
             tooltip: 'Actualiser',

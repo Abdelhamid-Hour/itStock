@@ -126,8 +126,16 @@ class _EquipmentFormScreenState extends State<EquipmentFormScreen> {
                     prefixIcon: Icon(Icons.qr_code),
                   ),
                   validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
+                    final clean = (value ?? '').trim();
+                    if (clean.isEmpty) {
                       return 'Veuillez saisir une référence';
+                    }
+                    final exists = context.read<StockProvider>().referenceExists(
+                      clean,
+                      excludeId: widget.equipment?.id,
+                    );
+                    if (exists) {
+                      return 'Cette référence existe déjà';
                     }
                     return null;
                   },

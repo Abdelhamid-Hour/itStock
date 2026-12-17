@@ -10,7 +10,9 @@ import 'equipment_form_screen.dart';
 
 /// Inventory screen with live search, category/status filters, and item list.
 class InventoryScreen extends StatefulWidget {
-  const InventoryScreen({super.key});
+  final Widget? drawer;
+
+  const InventoryScreen({super.key, this.drawer});
 
   @override
   State<InventoryScreen> createState() => _InventoryScreenState();
@@ -88,6 +90,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
     final filtered = _filterEquipments(stock);
 
     return Scaffold(
+      drawer: widget.drawer,
       appBar: AppBar(
         title: Text('Inventaire (${filtered.length})'),
         actions: [

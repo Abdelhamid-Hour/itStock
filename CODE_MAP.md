@@ -26,6 +26,8 @@ Chaque écran suit exactement le même découpage en 3 blocs :
 | Élément visible dans l'app | Fichier | Classe / Méthode |
 | :--- | :--- | :--- |
 | Démarrage, `ChangeNotifierProvider`, `NavigationBar` | `lib/main.dart` | `main()`, `ITStockApp`, `MainShell` |
+| Barre latérale gauche (logo ITStock + navigation) | `lib/widgets/app_drawer.dart` | `AppDrawer` |
+| Logo PNG de l'application ITStock | `assets/images/itstock_logo.png` | Enregistré dans `pubspec.yaml` |
 | Onglet **Tableau de bord** (4 compteurs + résumé) | `lib/screens/dashboard_screen.dart` | `DashboardScreen.build()` |
 | Carte KPI (Total, Disponibles, Affectés, Maintenance) | `lib/widgets/stat_card.dart` | `StatCard` |
 | Onglet **Inventaire** (recherche + filtres `ChoiceChip`) | `lib/screens/inventory_screen.dart` | `InventoryScreen`, `_filterEquipments()` |
@@ -50,7 +52,7 @@ Chaque écran suit exactement le même découpage en 3 blocs :
 | Chargement des variables `.env` (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`) | `lib/config/env.dart` | `Env.load()`, `Env.supabaseUrl`, `Env.supabasePublishableKey` |
 | Appels HTTP REST vers Supabase (`http.get/post/patch/delete`) | `lib/services/stock_service.dart` | `StockService` |
 | Schéma PostgreSQL + données de démo + contraintes uniques | `supabase_schema.sql` | Tables `users`, `equipments`, `assignments` |
-| **Refus référence dupliquée** | `lib/providers/stock_provider.dart` | `_isReferenceTaken()`, `addEquipment()`, `updateEquipment()` |
+| **Refus référence dupliquée** | `lib/providers/stock_provider.dart` | `referenceExists()`, `addEquipment()`, `updateEquipment()` |
 | **Calcul de disponibilité** (`Disponible` / `Affecté` / `Maintenance`) | `lib/providers/stock_provider.dart` | `getStatus()`, `getActiveAssignment()` |
 | **Blocage affectation si déjà affecté ou en maintenance** | `lib/providers/stock_provider.dart` | `assignEquipment()` |
 | **Clôture d'affectation (restitution)** | `lib/providers/stock_provider.dart` | `returnEquipment()` |

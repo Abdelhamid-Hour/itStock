@@ -100,7 +100,7 @@ class StockProvider extends ChangeNotifier {
     }
   }
 
-  bool _isReferenceTaken(String reference, {String? excludeId}) {
+  bool referenceExists(String reference, {String? excludeId}) {
     final normalized = reference.trim().toLowerCase();
     return _equipments.any(
       (e) =>
@@ -117,7 +117,7 @@ class StockProvider extends ChangeNotifier {
   }) async {
     final cleanRef = reference.trim();
     final cleanName = name.trim();
-    if (_isReferenceTaken(cleanRef)) {
+    if (referenceExists(cleanRef)) {
       throw Exception('Référence déjà utilisée.');
     }
 
@@ -137,7 +137,7 @@ class StockProvider extends ChangeNotifier {
   Future<void> updateEquipment(Equipment updated) async {
     final cleanRef = updated.reference.trim();
     final cleanName = updated.name.trim();
-    if (_isReferenceTaken(cleanRef, excludeId: updated.id)) {
+    if (referenceExists(cleanRef, excludeId: updated.id)) {
       throw Exception('Référence déjà utilisée.');
     }
 

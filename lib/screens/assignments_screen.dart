@@ -1,3 +1,8 @@
+// ============================================================================
+// TICKET 5 (Membre 5) — Affectations, Restitutions & Règles d'intégrité
+// Rôle : Écran des affectations (nouvelle affectation, actives, restitution, historique).
+// ============================================================================
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

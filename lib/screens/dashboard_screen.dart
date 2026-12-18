@@ -1,3 +1,8 @@
+// ============================================================================
+// TICKET 1 (Membre 1) — App Shell, Configuration, Utilisateurs & Tableau de bord
+// Rôle : Écran Tableau de bord affichant les 4 compteurs et le résumé par catégorie.
+// ============================================================================
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

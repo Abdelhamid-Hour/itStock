@@ -1,3 +1,8 @@
+// ============================================================================
+// TICKET 3 (Membre 3) — Détail d'un équipement & Suppression sécurisée
+// Rôle : Écran Détail d'un équipement (métadonnées, affectation active, actions).
+// ============================================================================
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

@@ -1,3 +1,8 @@
+// ============================================================================
+// TICKET 2 (Membre 2) — Inventaire, Recherche, Filtres & Disponibilité déduite
+// Rôle : Écran Inventaire avec recherche, filtres ChoiceChip et ListView.builder.
+// ============================================================================
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

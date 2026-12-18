@@ -1,3 +1,8 @@
+// ============================================================================
+// TICKET 2 (Membre 2) — Inventaire, Recherche, Filtres & Disponibilité déduite
+// Rôle : Carte réutilisable affichant un équipement et son statut dans l'inventaire.
+// ============================================================================
+
 import 'package:flutter/material.dart';
 
 import '../models/equipment.dart';

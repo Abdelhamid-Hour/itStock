@@ -1,3 +1,8 @@
+// ============================================================================
+// TICKET 2 (Membre 2) — Inventaire, Recherche, Filtres & Disponibilité déduite
+// Rôle : Enum EquipmentStatus (Disponible/Affecté/En maintenance) et badge coloré.
+// ============================================================================
+
 import 'package:flutter/material.dart';
 
 /// Derived availability status computed from active assignments and condition.

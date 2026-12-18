@@ -1,3 +1,8 @@
+// ============================================================================
+// TICKET 1 (Membre 1) — App Shell, Configuration, Utilisateurs & Tableau de bord
+// Rôle : Modèle User représentant les utilisateurs fictifs emprunteurs.
+// ============================================================================
+
 /// Fictional staff user who can borrow IT equipment.
 class User {
   final String id;

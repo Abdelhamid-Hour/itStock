@@ -1,3 +1,8 @@
+// ============================================================================
+// TICKET 1 (Membre 1) — App Shell, Configuration, Utilisateurs & Tableau de bord
+// Rôle : Point d'entrée, ChangeNotifierProvider global et navigation principale (NavigationBar).
+// ============================================================================
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

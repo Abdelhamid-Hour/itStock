@@ -1,3 +1,8 @@
+// ============================================================================
+// FICHIER PARTAGÉ (Tickets 1, 3, 4, 5) — Tests de validation (PDF Section 8)
+// Chaque test est tagué selon le ticket qu'il valide.
+// ============================================================================
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:itstock_app/models/assignment.dart';
 import 'package:itstock_app/models/equipment.dart';
@@ -132,6 +137,7 @@ void main() {
       await provider.loadAll();
     });
 
+    // TICKET 4 (Membre 4) — Unicité de référence lors de l'ajout et la modification
     test('1. Duplicate reference is rejected on add and update', () async {
       expect(
         () => provider.addEquipment(
@@ -152,6 +158,7 @@ void main() {
       );
     });
 
+    // TICKET 5 (Membre 5) — Une seule affectation active par équipement
     test('2. Already-assigned equipment cannot be assigned again', () async {
       final assignedEquipment = provider.getEquipmentById('E01')!;
       expect(
@@ -165,6 +172,7 @@ void main() {
       );
     });
 
+    // TICKET 5 (Membre 5) — Blocage de l'affectation si en maintenance
     test('3. Equipment in maintenance cannot be assigned', () async {
       final maintenanceEquipment = provider.getEquipmentById('E04')!;
       expect(
@@ -178,6 +186,7 @@ void main() {
       );
     });
 
+    // TICKET 5 (Membre 5) — La restitution ferme l'affectation active
     test(
       '4. Return closes active assignment and restores availability unless in maintenance',
       () async {
@@ -215,6 +224,7 @@ void main() {
       },
     );
 
+    // TICKET 1 (Membre 1) — Cohérence des compteurs du tableau de bord
     test('5. Counters always match inventory across end-to-end scenario', () async {
       void assertCountersMatch() {
         expect(
@@ -261,6 +271,7 @@ void main() {
       assertCountersMatch();
     });
 
+    // TICKET 3 (Membre 3) — Suppression bloquée si affecté, autorisée si disponible
     test(
       '6. Deleting an actively assigned equipment is refused; available succeeds',
       () async {

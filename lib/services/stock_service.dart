@@ -1,3 +1,8 @@
+// ============================================================================
+// FICHIER PARTAGÉ (Tickets 1 à 5) — Couche réseau HTTP / JSON (Supabase PostgREST)
+// Chaque section ci-dessous correspond au ticket d'un membre précis.
+// ============================================================================
+
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -9,6 +14,7 @@ import '../models/user.dart';
 
 /// Pure network/JSON service talking to Supabase PostgREST via package:http.
 class StockService {
+  // ==================== TICKET 1 (Membre 1) — Configuration HTTP & Utilisateurs ====================
   static const Duration _timeout = Duration(seconds: 15);
 
   static bool get isConfigured =>
@@ -54,6 +60,7 @@ class StockService {
     return _decodeList(response).map(User.fromJson).toList();
   }
 
+  // ==================== TICKET 2 (Membre 2) — Lecture de l'inventaire ====================
   Future<List<Equipment>> fetchEquipments() async {
     _ensureConfigured();
     final uri = Uri.parse(
@@ -64,16 +71,19 @@ class StockService {
     return _decodeList(response).map(Equipment.fromJson).toList();
   }
 
-  Future<List<Assignment>> fetchAssignments() async {
+  // ==================== TICKET 3 (Membre 3) — Suppression d'équipement ====================
+  Future<void> deleteEquipment(String id) async {
     _ensureConfigured();
     final uri = Uri.parse(
-      '$_restBase/assignments?select=*&order=start_date.desc',
+      '$_restBase/equipments?id=eq.${Uri.encodeComponent(id)}',
     );
-    final response = await http.get(uri, headers: _headers).timeout(_timeout);
+    final response = await http
+        .delete(uri, headers: _headers)
+        .timeout(_timeout);
     _ensureSuccess(response);
-    return _decodeList(response).map(Assignment.fromJson).toList();
   }
 
+  // ==================== TICKET 4 (Membre 4) — Création & Modification d'équipement ====================
   Future<Equipment> insertEquipment(Equipment equipment) async {
     _ensureConfigured();
     final uri = Uri.parse('$_restBase/equipments');
@@ -98,15 +108,15 @@ class StockService {
     return rows.isEmpty ? equipment : Equipment.fromJson(rows.first);
   }
 
-  Future<void> deleteEquipment(String id) async {
+  // ==================== TICKET 5 (Membre 5) — Affectations & Restitutions ====================
+  Future<List<Assignment>> fetchAssignments() async {
     _ensureConfigured();
     final uri = Uri.parse(
-      '$_restBase/equipments?id=eq.${Uri.encodeComponent(id)}',
+      '$_restBase/assignments?select=*&order=start_date.desc',
     );
-    final response = await http
-        .delete(uri, headers: _headers)
-        .timeout(_timeout);
+    final response = await http.get(uri, headers: _headers).timeout(_timeout);
     _ensureSuccess(response);
+    return _decodeList(response).map(Assignment.fromJson).toList();
   }
 
   Future<Assignment> insertAssignment(Assignment assignment) async {

@@ -1,3 +1,8 @@
+// ============================================================================
+// TICKET 4 (Membre 4) — Formulaire Ajout / Modification & Unicité Référence
+// Rôle : Écran formulaire (GlobalKey<FormState>, validateurs et soumission ajout/modif).
+// ============================================================================
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

@@ -1,3 +1,8 @@
+// ============================================================================
+// TICKET 5 (Membre 5) — Affectations, Restitutions & Règles d'intégrité
+// Rôle : Modèle Assignment liant un équipement à un utilisateur (isActive = endDate == null).
+// ============================================================================
+
 /// Assignment model linking one equipment to one fictional user over time.
 class Assignment {
   final String id;

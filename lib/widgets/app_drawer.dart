@@ -1,3 +1,8 @@
+// ============================================================================
+// TICKET 1 (Membre 1) — App Shell, Configuration, Utilisateurs & Tableau de bord
+// Rôle : Barre latérale gauche affichant le logo ITStock et les raccourcis d'écrans.
+// ============================================================================
+
 import 'package:flutter/material.dart';
 
 import '../screens/equipment_form_screen.dart';

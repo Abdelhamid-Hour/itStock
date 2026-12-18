@@ -1,3 +1,8 @@
+// ============================================================================
+// FICHIER PARTAGÉ (Tickets 1 à 5) — État partagé (Provider) & Règles métier
+// Chaque section ci-dessous correspond au ticket d'un membre précis.
+// ============================================================================
+
 import 'package:flutter/foundation.dart';
 
 import '../models/assignment.dart';
@@ -8,6 +13,7 @@ import '../widgets/status_badge.dart';
 
 /// Central shared state holding inventory, assignments, and all business rules.
 class StockProvider extends ChangeNotifier {
+  // ==================== TICKET 1 (Membre 1) — État global, Chargement, Utilisateurs & Compteurs ====================
   final StockService _service;
 
   List<User> _users = [];
@@ -20,18 +26,6 @@ class StockProvider extends ChangeNotifier {
     : _service = service ?? StockService();
 
   List<User> get users => List.unmodifiable(_users);
-  List<Equipment> get equipments => List.unmodifiable(_equipments);
-  List<Assignment> get assignments => List.unmodifiable(_assignments);
-
-  List<Assignment> get activeAssignments =>
-      List.unmodifiable(_assignments.where((a) => a.isActive));
-
-  List<Assignment> get closedAssignments =>
-      List.unmodifiable(_assignments.where((a) => !a.isActive));
-
-  List<Equipment> get availableEquipments => List.unmodifiable(
-    _equipments.where((e) => getStatus(e) == EquipmentStatus.available),
-  );
 
   int get totalCount => _equipments.length;
 
@@ -47,36 +41,9 @@ class StockProvider extends ChangeNotifier {
       .where((e) => getStatus(e) == EquipmentStatus.maintenance)
       .length;
 
-  Assignment? getActiveAssignment(String equipmentId) {
-    for (final assignment in _assignments) {
-      if (assignment.equipmentId == equipmentId && assignment.isActive) {
-        return assignment;
-      }
-    }
-    return null;
-  }
-
-  /// Derives availability from condition and active assignments (PDF Section 6).
-  EquipmentStatus getStatus(Equipment equipment) {
-    if (equipment.isInMaintenance) {
-      return EquipmentStatus.maintenance;
-    }
-    if (getActiveAssignment(equipment.id) != null) {
-      return EquipmentStatus.assigned;
-    }
-    return EquipmentStatus.available;
-  }
-
   User? getUserById(String userId) {
     for (final user in _users) {
       if (user.id == userId) return user;
-    }
-    return null;
-  }
-
-  Equipment? getEquipmentById(String equipmentId) {
-    for (final equipment in _equipments) {
-      if (equipment.id == equipmentId) return equipment;
     }
     return null;
   }
@@ -100,6 +67,47 @@ class StockProvider extends ChangeNotifier {
     }
   }
 
+  // ==================== TICKET 2 (Membre 2) — Inventaire & Disponibilité déduite ====================
+  List<Equipment> get equipments => List.unmodifiable(_equipments);
+
+  List<Equipment> get availableEquipments => List.unmodifiable(
+    _equipments.where((e) => getStatus(e) == EquipmentStatus.available),
+  );
+
+  /// Derives availability from condition and active assignments (PDF Section 6).
+  EquipmentStatus getStatus(Equipment equipment) {
+    if (equipment.isInMaintenance) {
+      return EquipmentStatus.maintenance;
+    }
+    if (getActiveAssignment(equipment.id) != null) {
+      return EquipmentStatus.assigned;
+    }
+    return EquipmentStatus.available;
+  }
+
+  // ==================== TICKET 3 (Membre 3) — Détail & Suppression sécurisée ====================
+  Equipment? getEquipmentById(String equipmentId) {
+    for (final equipment in _equipments) {
+      if (equipment.id == equipmentId) return equipment;
+    }
+    return null;
+  }
+
+  Future<void> deleteEquipment(String id) async {
+    if (getActiveAssignment(id) != null) {
+      throw Exception(
+        'Impossible de supprimer un équipement actuellement affecté.',
+      );
+    }
+
+    await _service.deleteEquipment(id);
+
+    _equipments = _equipments.where((e) => e.id != id).toList();
+    _assignments = _assignments.where((a) => a.equipmentId != id).toList();
+    notifyListeners();
+  }
+
+  // ==================== TICKET 4 (Membre 4) — Ajout, Modification & Unicité Référence ====================
   bool referenceExists(String reference, {String? excludeId}) {
     final normalized = reference.trim().toLowerCase();
     return _equipments.any(
@@ -154,18 +162,22 @@ class StockProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> deleteEquipment(String id) async {
-    if (getActiveAssignment(id) != null) {
-      throw Exception(
-        'Impossible de supprimer un équipement actuellement affecté.',
-      );
+  // ==================== TICKET 5 (Membre 5) — Affectations, Restitutions & Intégrité ====================
+  List<Assignment> get assignments => List.unmodifiable(_assignments);
+
+  List<Assignment> get activeAssignments =>
+      List.unmodifiable(_assignments.where((a) => a.isActive));
+
+  List<Assignment> get closedAssignments =>
+      List.unmodifiable(_assignments.where((a) => !a.isActive));
+
+  Assignment? getActiveAssignment(String equipmentId) {
+    for (final assignment in _assignments) {
+      if (assignment.equipmentId == equipmentId && assignment.isActive) {
+        return assignment;
+      }
     }
-
-    await _service.deleteEquipment(id);
-
-    _equipments = _equipments.where((e) => e.id != id).toList();
-    _assignments = _assignments.where((a) => a.equipmentId != id).toList();
-    notifyListeners();
+    return null;
   }
 
   Future<void> assignEquipment({

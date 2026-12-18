@@ -1,3 +1,8 @@
+// ============================================================================
+// TICKET 2 (Membre 2) — Inventaire, Recherche, Filtres & Disponibilité déduite
+// Rôle : Modèle Equipment + constantes categories/conditions + fromJson/toJson.
+// ============================================================================
+
 /// Equipment model representing an IT asset tracked in inventory.
 class Equipment {
   static const List<String> categories = [

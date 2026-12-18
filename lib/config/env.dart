@@ -1,3 +1,8 @@
+// ============================================================================
+// TICKET 1 (Membre 1) — App Shell, Configuration, Utilisateurs & Tableau de bord
+// Rôle : Chargeur sans dépendance des variables .env (SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY).
+// ============================================================================
+
 import 'package:flutter/services.dart';
 
 /// Zero-dependency loader for `.env` bundled as a Flutter asset.

@@ -1,3 +1,8 @@
+// ============================================================================
+// TICKET 1 (Membre 1) — App Shell, Configuration, Utilisateurs & Tableau de bord
+// Rôle : Carte KPI réutilisable pour afficher un compteur du tableau de bord.
+// ============================================================================
+
 import 'package:flutter/material.dart';
 
 /// Compact KPI card showing an icon, count, and label on the dashboard.

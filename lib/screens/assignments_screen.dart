@@ -89,6 +89,73 @@ class _AssignmentsScreenState extends State<AssignmentsScreen> {
     }
   }
 
+  Future<void> _showAddUserDialog() async {
+    final dialogFormKey = GlobalKey<FormState>();
+    String enteredName = '';
+
+    final confirmedName = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: const Text('Nouvel utilisateur fictif'),
+          content: Form(
+            key: dialogFormKey,
+            child: TextFormField(
+              autofocus: true,
+              decoration: const InputDecoration(
+                labelText: 'Nom complet',
+                hintText: 'Ex: Karim Mansouri',
+                border: OutlineInputBorder(),
+              ),
+              validator: (v) {
+                if (v == null || v.trim().isEmpty) {
+                  return 'Veuillez saisir un nom';
+                }
+                return null;
+              },
+              onChanged: (v) => enteredName = v,
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Annuler'),
+            ),
+            FilledButton(
+              onPressed: () {
+                if (dialogFormKey.currentState!.validate()) {
+                  Navigator.pop(dialogContext, enteredName.trim());
+                }
+              },
+              child: const Text('Ajouter'),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (confirmedName == null || !mounted) return;
+
+    try {
+      final created = await context.read<StockProvider>().addUser(confirmedName);
+      if (!mounted) return;
+      setState(() {
+        _selectedUserId = created.id;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Utilisateur ajouté')),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(e.toString().replaceFirst('Exception: ', '')),
+          backgroundColor: Colors.red,
+        ),
+      );
+    }
+  }
+
   String _formatDate(DateTime date) {
     final d = date.day.toString().padLeft(2, '0');
     final m = date.month.toString().padLeft(2, '0');
@@ -224,14 +291,30 @@ class _AssignmentsScreenState extends State<AssignmentsScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text(
-                'Nouvelle affectation',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              Row(
+                children: [
+                  const Expanded(
+                    child: Text(
+                      'Nouvelle affectation',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Ajouter un utilisateur fictif',
+                    icon: const Icon(Icons.person_add),
+                    onPressed: _showAddUserDialog,
+                  ),
+                ],
               ),
               const SizedBox(height: 12),
               if (!canAssign)
-                const Text(
-                  'Aucun équipement disponible à affecter actuellement.',
+                Text(
+                  users.isEmpty
+                      ? 'Aucun utilisateur disponible. Ajoutez-en un avec +.'
+                      : 'Aucun équipement disponible à affecter actuellement.',
                 )
               else ...[
                 DropdownButtonFormField<String>(

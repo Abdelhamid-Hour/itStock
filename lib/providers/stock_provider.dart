@@ -48,6 +48,28 @@ class StockProvider extends ChangeNotifier {
     return null;
   }
 
+  Future<User> addUser(String name) async {
+    final cleanName = name.trim();
+    if (cleanName.isEmpty) {
+      throw Exception('Le nom est obligatoire.');
+    }
+    final exists = _users.any(
+      (u) => u.name.trim().toLowerCase() == cleanName.toLowerCase(),
+    );
+    if (exists) {
+      throw Exception('Cet utilisateur existe déjà.');
+    }
+
+    final user = User(
+      id: 'U${DateTime.now().microsecondsSinceEpoch}',
+      name: cleanName,
+    );
+    final created = await _service.insertUser(user);
+    _users = [..._users, created];
+    notifyListeners();
+    return created;
+  }
+
   Future<void> loadAll() async {
     if (isLoading) return;
     isLoading = true;

@@ -12,11 +12,11 @@ import 'package:itstock_app/services/stock_service.dart';
 import 'package:itstock_app/widgets/status_badge.dart';
 
 class _FakeStockService extends StockService {
-  final List<User> _users = const [
-    User(id: 'U01', name: 'Sara El Amrani'),
-    User(id: 'U02', name: 'Yassine Bennani'),
-    User(id: 'U03', name: 'Amine Tazi'),
-    User(id: 'U04', name: 'Nadia Chraibi'),
+  final List<User> _users = [
+    const User(id: 'U01', name: 'Sara El Amrani'),
+    const User(id: 'U02', name: 'Yassine Bennani'),
+    const User(id: 'U03', name: 'Amine Tazi'),
+    const User(id: 'U04', name: 'Nadia Chraibi'),
   ];
 
   final List<Equipment> _equipments = [
@@ -82,6 +82,12 @@ class _FakeStockService extends StockService {
 
   @override
   Future<List<User>> fetchUsers() async => List.of(_users);
+
+  @override
+  Future<User> insertUser(User user) async {
+    _users.add(user);
+    return user;
+  }
 
   @override
   Future<List<Equipment>> fetchEquipments() async => List.of(_equipments);
@@ -284,5 +290,16 @@ void main() {
         expect(provider.getEquipmentById('E05'), isNull);
       },
     );
+
+    // TICKET 1 (Membre 1) — Ajout d'un utilisateur fictif (nom unique et non vide)
+    test('7. Adding a fictional user succeeds and rejects empty or duplicate', () async {
+      final initialCount = provider.users.length;
+      final created = await provider.addUser('Karim Mansouri');
+      expect(created.name, 'Karim Mansouri');
+      expect(provider.users.length, initialCount + 1);
+
+      expect(() => provider.addUser('  '), throwsException);
+      expect(() => provider.addUser('karim mansouri'), throwsException);
+    });
   });
 }

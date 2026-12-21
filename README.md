@@ -18,7 +18,7 @@
 
 | Membre | Ticket (Fonctionnalité) | Fichiers dédiés | Sections logiques partagées (`stock_provider.dart`, `stock_service.dart`, tests) |
 | :--- | :--- | :--- | :--- |
-| Membre 1 | App Shell, Config, Utilisateurs & Tableau de bord | `lib/main.dart`, `lib/config/env.dart`, `lib/models/user.dart`, `lib/widgets/app_drawer.dart`, `lib/widgets/stat_card.dart`, `lib/screens/dashboard_screen.dart` | Config HTTP + `fetchUsers()`, `loadAll()`, `users`, `getUserById()`, compteurs (`totalCount`, `availableCount`, `assignedCount`, `maintenanceCount`), Test 5 |
+| Membre 1 | App Shell, Config, Utilisateurs & Tableau de bord | `lib/main.dart`, `lib/config/env.dart`, `lib/models/user.dart`, `lib/widgets/app_drawer.dart`, `lib/widgets/stat_card.dart`, `lib/screens/dashboard_screen.dart` | Config HTTP + `fetchUsers()`, `insertUser()`, `loadAll()`, `users`, `getUserById()`, `addUser()`, compteurs (`totalCount`, `availableCount`, `assignedCount`, `maintenanceCount`), Tests 5 & 7 |
 | Membre 2 | Inventaire, Recherche, Filtres & Disponibilité | `lib/models/equipment.dart`, `lib/widgets/status_badge.dart`, `lib/widgets/equipment_card.dart`, `lib/screens/inventory_screen.dart` | `fetchEquipments()`, `equipments`, `availableEquipments`, `getStatus()` |
 | Membre 3 | Détail d'équipement & Suppression sécurisée | `lib/screens/equipment_detail_screen.dart` | `deleteEquipment()`, `getEquipmentById()`, Test 6 |
 | Membre 4 | Formulaire Ajout / Modification & Unicité Référence | `lib/screens/equipment_form_screen.dart` | `insertEquipment()`, `updateEquipment()`, `referenceExists()`, `addEquipment()`, `updateEquipment()`, Test 1 |

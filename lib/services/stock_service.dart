@@ -60,6 +60,17 @@ class StockService {
     return _decodeList(response).map(User.fromJson).toList();
   }
 
+  Future<User> insertUser(User user) async {
+    _ensureConfigured();
+    final uri = Uri.parse('$_restBase/users');
+    final response = await http
+        .post(uri, headers: _headers, body: jsonEncode(user.toJson()))
+        .timeout(_timeout);
+    _ensureSuccess(response);
+    final rows = _decodeList(response);
+    return rows.isEmpty ? user : User.fromJson(rows.first);
+  }
+
   // ==================== TICKET 2 (Membre 2) — Lecture de l'inventaire ====================
   Future<List<Equipment>> fetchEquipments() async {
     _ensureConfigured();

@@ -37,7 +37,7 @@ Chaque écran suit exactement le même découpage en 3 blocs :
 | Bouton **Enregistrer la restitution** (dans Détail) | Ticket 3 | `lib/screens/equipment_detail_screen.dart` | `_handleReturn()` |
 | Bouton **Supprimer** + confirmation `AlertDialog` | Ticket 3 | `lib/screens/equipment_detail_screen.dart` | `_confirmDelete()` |
 | Écran **Formulaire ajout / modification** | Ticket 4 | `lib/screens/equipment_form_screen.dart` | `EquipmentFormScreen`, `_submit()` |
-| Onglet **Affectations** (formulaire + actives + historique) | Ticket 5 | `lib/screens/assignments_screen.dart` | `AssignmentsScreen`, `_assign()`, `_returnEquipment()` |
+| Onglet **Affectations** (formulaire + ajout utilisateur + actives + historique) | Ticket 5 | `lib/screens/assignments_screen.dart` | `AssignmentsScreen`, `_assign()`, `_showAddUserDialog()`, `_returnEquipment()` |
 
 ---
 
@@ -47,8 +47,8 @@ Chaque écran suit exactement le même découpage en 3 blocs :
 | :--- | :--- | :--- | :--- |
 | Chargement `.env` (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`) | Ticket 1 | `lib/config/env.dart` | `Env.load()`, `Env.supabaseUrl`, `Env.supabasePublishableKey` |
 | Modèle `User` (utilisateurs fictifs) | Ticket 1 | `lib/models/user.dart` | `User`, `fromJson()`, `toJson()` |
-| Config HTTP Supabase + `fetchUsers()` | Ticket 1 | `lib/services/stock_service.dart` | `_headers`, `_ensureConfigured()`, `fetchUsers()` |
-| Chargement initial + **Compteurs temps réel** | Ticket 1 | `lib/providers/stock_provider.dart` | `loadAll()`, `totalCount`, `availableCount`, `assignedCount`, `maintenanceCount` |
+| Config HTTP Supabase + `fetchUsers()` / `insertUser()` | Ticket 1 | `lib/services/stock_service.dart` | `_headers`, `_ensureConfigured()`, `fetchUsers()`, `insertUser()` |
+| Chargement initial + ajout utilisateur + **Compteurs temps réel** | Ticket 1 | `lib/providers/stock_provider.dart` | `loadAll()`, `addUser()`, `totalCount`, `availableCount`, `assignedCount`, `maintenanceCount` |
 | Modèle `Equipment` + listes `categories` / `conditions` | Ticket 2 | `lib/models/equipment.dart` | `Equipment`, `fromJson()`, `toJson()` |
 | Lecture inventaire (`fetchEquipments()`) | Ticket 2 | `lib/services/stock_service.dart` | `fetchEquipments()` |
 | **Calcul de disponibilité** (`Disponible` / `Affecté` / `Maintenance`) | Ticket 2 | `lib/providers/stock_provider.dart` | `getStatus()`, `equipments`, `availableEquipments` |
@@ -57,4 +57,4 @@ Chaque écran suit exactement le même découpage en 3 blocs :
 | Modèle `Assignment` (`endDate == null` = actif) | Ticket 5 | `lib/models/assignment.dart` | `Assignment`, `isActive`, `fromJson()`, `toJson()` |
 | **Blocage affectation si déjà affecté ou maintenance** | Ticket 5 | `lib/providers/stock_provider.dart` & `stock_service.dart` | `getActiveAssignment()`, `assignEquipment()`, `insertAssignment()` |
 | **Clôture d'affectation (restitution)** | Ticket 5 | `lib/providers/stock_provider.dart` & `stock_service.dart` | `returnEquipment()`, `closeAssignment()` |
-| Tests automatisés de validation (Section 8 du PDF) | Tickets 1, 3, 4, 5 | `test/stock_provider_test.dart` | `main()` (Tests 1–6 tagués par ticket) |
+| Tests automatisés de validation (Section 8 du PDF) | Tickets 1, 3, 4, 5 | `test/stock_provider_test.dart` | `main()` (Tests 1–7 tagués par ticket) |

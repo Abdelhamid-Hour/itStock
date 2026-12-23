@@ -57,4 +57,3 @@ Chaque écran suit exactement le même découpage en 3 blocs :
 | Modèle `Assignment` (`endDate == null` = actif) | Ticket 5 | `lib/models/assignment.dart` | `Assignment`, `isActive`, `fromJson()`, `toJson()` |
 | **Blocage affectation si déjà affecté ou maintenance** | Ticket 5 | `lib/providers/stock_provider.dart` & `stock_service.dart` | `getActiveAssignment()`, `assignEquipment()`, `insertAssignment()` |
 | **Clôture d'affectation (restitution)** | Ticket 5 | `lib/providers/stock_provider.dart` & `stock_service.dart` | `returnEquipment()`, `closeAssignment()` |
-| Tests automatisés de validation (Section 8 du PDF) | Tickets 1, 3, 4, 5 | `test/stock_provider_test.dart` | `main()` (Tests 1–7 tagués par ticket) |

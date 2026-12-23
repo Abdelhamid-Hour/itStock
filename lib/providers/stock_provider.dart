@@ -14,16 +14,13 @@ import '../widgets/status_badge.dart';
 /// Central shared state holding inventory, assignments, and all business rules.
 class StockProvider extends ChangeNotifier {
   // ==================== TICKET 1 (Membre 1) — État global, Chargement, Utilisateurs & Compteurs ====================
-  final StockService _service;
+  final StockService _service = StockService();
 
   List<User> _users = [];
   List<Equipment> _equipments = [];
   List<Assignment> _assignments = [];
   bool isLoading = false;
   String? error;
-
-  StockProvider({StockService? service})
-    : _service = service ?? StockService();
 
   List<User> get users => List.unmodifiable(_users);
 
@@ -81,8 +78,7 @@ class StockProvider extends ChangeNotifier {
       _equipments = await _service.fetchEquipments();
       _assignments = await _service.fetchAssignments();
     } catch (e) {
-      error =
-          'Impossible de charger les données (${e.toString().replaceFirst('Exception: ', '')})';
+      error = e.toString().replaceFirst('Exception: ', '');
     } finally {
       isLoading = false;
       notifyListeners();

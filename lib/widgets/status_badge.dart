@@ -8,27 +8,25 @@ import 'package:flutter/material.dart';
 /// Derived availability status computed from active assignments and condition.
 enum EquipmentStatus { available, assigned, maintenance }
 
-extension EquipmentStatusDisplay on EquipmentStatus {
-  String get label {
-    switch (this) {
-      case EquipmentStatus.available:
-        return 'Disponible';
-      case EquipmentStatus.assigned:
-        return 'Affecté';
-      case EquipmentStatus.maintenance:
-        return 'En maintenance';
-    }
+String statusLabel(EquipmentStatus status) {
+  switch (status) {
+    case EquipmentStatus.available:
+      return 'Disponible';
+    case EquipmentStatus.assigned:
+      return 'Affecté';
+    case EquipmentStatus.maintenance:
+      return 'En maintenance';
   }
+}
 
-  Color get color {
-    switch (this) {
-      case EquipmentStatus.available:
-        return Colors.green;
-      case EquipmentStatus.assigned:
-        return Colors.orange;
-      case EquipmentStatus.maintenance:
-        return Colors.red;
-    }
+Color statusColor(EquipmentStatus status) {
+  switch (status) {
+    case EquipmentStatus.available:
+      return Colors.green;
+    case EquipmentStatus.assigned:
+      return Colors.orange;
+    case EquipmentStatus.maintenance:
+      return Colors.red;
   }
 }
 
@@ -43,7 +41,7 @@ class StatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = status.color;
+    final color = statusColor(status);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
@@ -52,7 +50,7 @@ class StatusBadge extends StatelessWidget {
         border: Border.all(color: color.withValues(alpha: 0.4)),
       ),
       child: Text(
-        status.label,
+        statusLabel(status),
         style: TextStyle(
           color: color,
           fontSize: 12,

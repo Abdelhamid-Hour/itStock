@@ -183,7 +183,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                     (status) => Padding(
                       padding: const EdgeInsets.only(right: 8),
                       child: ChoiceChip(
-                        label: Text(status.label),
+                        label: Text(statusLabel(status)),
                         selected: _selectedStatus == status,
                         onSelected: (_) => _selectStatus(
                           _selectedStatus == status ? null : status,

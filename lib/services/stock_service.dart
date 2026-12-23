@@ -3,6 +3,7 @@
 // Chaque section ci-dessous correspond au ticket d'un membre précis.
 // ============================================================================
 
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -40,8 +41,22 @@ class StockService {
 
   void _ensureSuccess(http.Response response) {
     if (response.statusCode < 200 || response.statusCode >= 300) {
-      throw Exception('HTTP ${response.statusCode}');
+      throw Exception('Erreur serveur (HTTP ${response.statusCode}).');
     }
+  }
+
+  Future<http.Response> _send(Future<http.Response> Function() request) async {
+    _ensureConfigured();
+    http.Response response;
+    try {
+      response = await request().timeout(_timeout);
+    } on TimeoutException {
+      throw Exception('Délai de connexion dépassé. Vérifiez votre réseau.');
+    } catch (_) {
+      throw Exception('Aucune connexion Internet. Vérifiez votre réseau.');
+    }
+    _ensureSuccess(response);
+    return response;
   }
 
   List<Map<String, dynamic>> _decodeList(http.Response response) {
@@ -53,107 +68,99 @@ class StockService {
   }
 
   Future<List<User>> fetchUsers() async {
-    _ensureConfigured();
     final uri = Uri.parse('$_restBase/users?select=*&order=name.asc');
-    final response = await http.get(uri, headers: _headers).timeout(_timeout);
-    _ensureSuccess(response);
+    final response = await _send(() => http.get(uri, headers: _headers));
     return _decodeList(response).map(User.fromJson).toList();
   }
 
   Future<User> insertUser(User user) async {
-    _ensureConfigured();
     final uri = Uri.parse('$_restBase/users');
-    final response = await http
-        .post(uri, headers: _headers, body: jsonEncode(user.toJson()))
-        .timeout(_timeout);
-    _ensureSuccess(response);
+    final response = await _send(
+      () => http.post(uri, headers: _headers, body: jsonEncode(user.toJson())),
+    );
     final rows = _decodeList(response);
     return rows.isEmpty ? user : User.fromJson(rows.first);
   }
 
   // ==================== TICKET 2 (Membre 2) — Lecture de l'inventaire ====================
   Future<List<Equipment>> fetchEquipments() async {
-    _ensureConfigured();
     final uri = Uri.parse(
       '$_restBase/equipments?select=*&order=reference.asc',
     );
-    final response = await http.get(uri, headers: _headers).timeout(_timeout);
-    _ensureSuccess(response);
+    final response = await _send(() => http.get(uri, headers: _headers));
     return _decodeList(response).map(Equipment.fromJson).toList();
   }
 
   // ==================== TICKET 3 (Membre 3) — Suppression d'équipement ====================
   Future<void> deleteEquipment(String id) async {
-    _ensureConfigured();
     final uri = Uri.parse(
       '$_restBase/equipments?id=eq.${Uri.encodeComponent(id)}',
     );
-    final response = await http
-        .delete(uri, headers: _headers)
-        .timeout(_timeout);
-    _ensureSuccess(response);
+    await _send(() => http.delete(uri, headers: _headers));
   }
 
   // ==================== TICKET 4 (Membre 4) — Création & Modification d'équipement ====================
   Future<Equipment> insertEquipment(Equipment equipment) async {
-    _ensureConfigured();
     final uri = Uri.parse('$_restBase/equipments');
-    final response = await http
-        .post(uri, headers: _headers, body: jsonEncode(equipment.toJson()))
-        .timeout(_timeout);
-    _ensureSuccess(response);
+    final response = await _send(
+      () => http.post(
+        uri,
+        headers: _headers,
+        body: jsonEncode(equipment.toJson()),
+      ),
+    );
     final rows = _decodeList(response);
     return rows.isEmpty ? equipment : Equipment.fromJson(rows.first);
   }
 
   Future<Equipment> updateEquipment(Equipment equipment) async {
-    _ensureConfigured();
     final uri = Uri.parse(
       '$_restBase/equipments?id=eq.${Uri.encodeComponent(equipment.id)}',
     );
-    final response = await http
-        .patch(uri, headers: _headers, body: jsonEncode(equipment.toJson()))
-        .timeout(_timeout);
-    _ensureSuccess(response);
+    final response = await _send(
+      () => http.patch(
+        uri,
+        headers: _headers,
+        body: jsonEncode(equipment.toJson()),
+      ),
+    );
     final rows = _decodeList(response);
     return rows.isEmpty ? equipment : Equipment.fromJson(rows.first);
   }
 
   // ==================== TICKET 5 (Membre 5) — Affectations & Restitutions ====================
   Future<List<Assignment>> fetchAssignments() async {
-    _ensureConfigured();
     final uri = Uri.parse(
       '$_restBase/assignments?select=*&order=start_date.desc',
     );
-    final response = await http.get(uri, headers: _headers).timeout(_timeout);
-    _ensureSuccess(response);
+    final response = await _send(() => http.get(uri, headers: _headers));
     return _decodeList(response).map(Assignment.fromJson).toList();
   }
 
   Future<Assignment> insertAssignment(Assignment assignment) async {
-    _ensureConfigured();
     final uri = Uri.parse('$_restBase/assignments');
-    final response = await http
-        .post(uri, headers: _headers, body: jsonEncode(assignment.toJson()))
-        .timeout(_timeout);
-    _ensureSuccess(response);
+    final response = await _send(
+      () => http.post(
+        uri,
+        headers: _headers,
+        body: jsonEncode(assignment.toJson()),
+      ),
+    );
     final rows = _decodeList(response);
     return rows.isEmpty ? assignment : Assignment.fromJson(rows.first);
   }
 
   Future<Assignment> closeAssignment(String id, DateTime endDate) async {
-    _ensureConfigured();
     final uri = Uri.parse(
       '$_restBase/assignments?id=eq.${Uri.encodeComponent(id)}',
     );
-    final response = await http
-        .patch(
-          uri,
-          headers: _headers,
-          body: jsonEncode({'end_date': endDate.toIso8601String()}),
-        )
-        .timeout(_timeout);
-    _ensureSuccess(response);
+    final response = await _send(
+      () => http.patch(
+        uri,
+        headers: _headers,
+        body: jsonEncode({'end_date': endDate.toIso8601String()}),
+      ),
+    );
     final rows = _decodeList(response);
     if (rows.isEmpty) {
       throw Exception('Affectation introuvable');

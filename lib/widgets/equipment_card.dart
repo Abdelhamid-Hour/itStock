@@ -29,8 +29,8 @@ class EquipmentCard extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: ListTile(
         leading: CircleAvatar(
-          backgroundColor: status.color.withValues(alpha: 0.14),
-          child: Icon(Icons.computer, color: status.color),
+          backgroundColor: statusColor(status).withValues(alpha: 0.14),
+          child: Icon(Icons.computer, color: statusColor(status)),
         ),
         title: Text(
           equipment.name,

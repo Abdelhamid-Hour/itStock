@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 
 import '../screens/equipment_form_screen.dart';
+import '../screens/assistant_screen.dart';
 import '../screens/report_screen.dart';
 import '../screens/account_screen.dart';
 import '../services/account.dart';
@@ -100,6 +101,17 @@ class AppDrawer extends StatelessWidget {
             onTap: () => _selectDestination(context, 2),
           ),
           const Divider(),
+          ListTile(
+            leading: const Icon(Icons.chat_outlined),
+            title: const Text('Assistant ITStock'),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const AssistantScreen()),
+              );
+            },
+          ),
           ListTile(
             leading: const Icon(Icons.picture_as_pdf_outlined),
             title: const Text('Disponibilités PDF'),

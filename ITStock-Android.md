@@ -13,3 +13,11 @@ Pour un projet à administrateur unique, remplacez le marqueur dans `supabase/se
 ## Rapport PDF
 
 Dans « Disponibilités PDF », actualisez le stock et choisissez « Enregistrer le PDF ». Le sélecteur de fichiers Android permet de choisir le dossier. Le rapport exclut les équipements affectés ou en maintenance.
+
+## Assistant ITStock
+
+Ouvrez « Assistant ITStock » et essayez « PC disponibles » ou « Bilan du stock ». Le mode local interprète la question à partir du stock chargé et permet aussi d’ouvrir le rapport PDF.
+
+Pour activer le mode OpenAI, configurez les secrets `OPENAI_API_KEY` et `ITSTOCK_ADMIN_EMAIL` dans Supabase puis déployez la fonction `supabase/functions/stock-chat`. Ne placez jamais la clé OpenAI dans le fichier `.env` de Flutter. La fonction vérifie que le compte connecté possède l’adresse confirmée configurée.
+
+En mode OpenAI, le texte de la question est transmis au service. Les résultats de la recherche sont calculés dans Flutter. En cas d’échec, l’application revient à l’interprétation locale.

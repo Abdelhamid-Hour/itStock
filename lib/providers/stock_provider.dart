@@ -77,8 +77,8 @@ class StockProvider extends ChangeNotifier {
       _users = await _service.fetchUsers();
       _equipments = await _service.fetchEquipments();
       _assignments = await _service.fetchAssignments();
-    } catch (e) {
-      error = e.toString().replaceFirst('Exception: ', '');
+    } catch (_) {
+      error = 'Impossible de charger les données.';
     } finally {
       isLoading = false;
       notifyListeners();

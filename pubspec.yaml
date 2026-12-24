@@ -36,6 +36,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   provider: ^6.1.5+1
   http: ^1.6.0
+  pdf: ^3.14.0
   supabase: ^2.16.7
 
 dev_dependencies:
@@ -62,6 +63,9 @@ flutter:
   assets:
     - .env
     - assets/images/itstock_logo.png
+    - assets/images/eniad.png
+    - assets/fonts/roboto-regular.ttf
+    - assets/fonts/roboto_license.txt
 
   # To add assets to your application, add an assets section, like this:
   # assets:

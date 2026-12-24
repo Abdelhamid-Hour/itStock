@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 
 import '../screens/equipment_form_screen.dart';
+import '../screens/report_screen.dart';
 import '../screens/account_screen.dart';
 import '../services/account.dart';
 
@@ -99,6 +100,17 @@ class AppDrawer extends StatelessWidget {
             onTap: () => _selectDestination(context, 2),
           ),
           const Divider(),
+          ListTile(
+            leading: const Icon(Icons.picture_as_pdf_outlined),
+            title: const Text('Disponibilités PDF'),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const ReportScreen()),
+              );
+            },
+          ),
           ListTile(
             leading: const Icon(Icons.add_circle_outline),
             title: const Text('Ajouter un équipement'),

@@ -14,7 +14,9 @@ import '../widgets/status_badge.dart';
 /// Central shared state holding inventory, assignments, and all business rules.
 class StockProvider extends ChangeNotifier {
   // ==================== TICKET 1 (Membre 1) — État global, Chargement, Utilisateurs & Compteurs ====================
-  final StockService _service = StockService();
+  final StockService _service;
+
+  StockProvider({StockService? service}) : _service = service ?? StockService();
 
   List<User> _users = [];
   List<Equipment> _equipments = [];

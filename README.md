@@ -2,6 +2,20 @@
 
 ITStock est une application Flutter de gestion du matériel informatique. Cette version ajoute trois fonctionnalités.
 
+## Essayer ITStock Perspective sur Android
+
+[Ouvrir le site ITStock Perspective](https://itstock-eniad-android.vercel.app/perspective) · [Télécharger l’APK 1.1.0](https://itstock-eniad-android.vercel.app/ITStock-Perspective.apk)
+
+Scannez ce QR code avec votre téléphone Android, ouvrez le fichier téléchargé et confirmez l’installation. Une connexion Internet et un compte sont nécessaires pour accéder au stock.
+
+<a href="https://itstock-eniad-android.vercel.app/ITStock-Perspective.apk">
+  <img src="distribution/ITStock-Perspective-APK-QR.png" width="384" alt="QR code de téléchargement de l’APK ITStock Perspective">
+</a>
+
+[Ouvrir le QR code en pleine résolution (PNG, 768 × 768)](distribution/ITStock-Perspective-APK-QR.png)
+
+La [démo hors ligne 1.0.0](https://itstock-eniad-android.vercel.app/) reste disponible sur le même site. Vous pouvez installer les deux versions sur le même téléphone.
+
 ## Connexion et gestion du compte
 
 Avec Supabase Auth, les utilisateurs peuvent créer un compte, se connecter avec leur adresse e-mail et leur mot de passe, modifier leur mot de passe et se déconnecter.

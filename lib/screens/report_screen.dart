@@ -80,7 +80,7 @@ class _ReportScreenState extends State<ReportScreen> {
                 padding: const EdgeInsets.all(18),
                 child: Row(
                   children: [
-                    Image.asset('assets/images/eniad.png', width: 88),
+                    Image.asset('assets/images/itstock_logo.png', width: 88),
                     const SizedBox(width: 16),
                     Expanded(
                       child: Column(

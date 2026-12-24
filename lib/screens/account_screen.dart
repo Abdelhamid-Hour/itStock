@@ -156,7 +156,7 @@ class _AccountScreenState extends State<AccountScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Image.asset('assets/images/itstock_logo.png', width: 86),
+                  Image.asset('assets/images/stock.png', width: 86),
                   const SizedBox(height: 16),
                   Text(
                     widget.change

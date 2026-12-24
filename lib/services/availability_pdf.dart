@@ -11,7 +11,7 @@ String reportDate(DateTime time) {
 }
 
 Future<Uint8List> availabilityPdf(List<Equipment> items, DateTime date) async {
-  final logo = await rootBundle.load('assets/images/eniad.png');
+  final logo = await rootBundle.load('assets/images/itstock_logo.png');
   final font = await rootBundle.load('assets/fonts/roboto-regular.ttf');
   return compute(_render, (items, date, logo, font));
 }

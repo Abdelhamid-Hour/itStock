@@ -1,5 +1,21 @@
 # ITStock
 
+ITStock permet de consulter la disponibilité du matériel informatique et de suivre les prêts et les restitutions.
+
+## Essayer ITStock sur Android
+
+[Ouvrir le site ITStock](https://itstock-eniad-android.vercel.app/) · [Télécharger l’APK](https://itstock-eniad-android.vercel.app/ITStock.apk)
+
+Scannez ce QR code avec votre téléphone Android pour télécharger l’APK. Ouvrez ensuite le fichier et confirmez l’installation.
+
+<a href="https://itstock-eniad-android.vercel.app/ITStock.apk">
+  <img src="distribution/ITStock-QR.png" width="384" alt="QR code de téléchargement de l’APK ITStock">
+</a>
+
+[Ouvrir le QR code en pleine résolution (PNG, 768 × 768)](distribution/ITStock-QR.png)
+
+La démo fonctionne hors ligne avec six équipements fictifs. Vos modifications restent sur votre téléphone. La configuration Supabase ci-dessous concerne uniquement la version du projet connectée au serveur.
+
 ## Configuration Supabase (`.env`)
 
 1. Copier `.env.example` vers `.env` à la racine du projet :

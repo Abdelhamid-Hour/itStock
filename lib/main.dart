@@ -9,6 +9,8 @@ import 'package:provider/provider.dart';
 import 'config/env.dart';
 import 'providers/stock_provider.dart';
 import 'screens/assignments_screen.dart';
+import 'screens/account_screen.dart';
+import 'services/account.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/inventory_screen.dart';
 import 'widgets/app_drawer.dart';
@@ -16,12 +18,7 @@ import 'widgets/app_drawer.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Env.load();
-  runApp(
-    ChangeNotifierProvider(
-      create: (_) => StockProvider()..loadAll(),
-      child: const ITStockApp(),
-    ),
-  );
+  runApp(const ITStockApp());
 }
 
 /// Root widget configuring Material 3 theme and main navigation shell.
@@ -30,14 +27,22 @@ class ITStockApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'ITStock',
-      theme: ThemeData(
-        colorSchemeSeed: Colors.indigo,
-        useMaterial3: true,
-      ),
-      home: const MainShell(),
+    return ValueListenableBuilder<bool>(
+      valueListenable: Account.signedIn,
+      builder: (_, loggedIn, _) {
+        final app = MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'ITStock',
+          theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
+          home: loggedIn ? const MainShell() : const AccountScreen(),
+        );
+        return loggedIn
+            ? ChangeNotifierProvider(
+                create: (_) => StockProvider()..loadAll(),
+                child: app,
+              )
+            : app;
+      },
     );
   }
 }

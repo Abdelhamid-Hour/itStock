@@ -6,6 +6,8 @@
 import 'package:flutter/material.dart';
 
 import '../screens/equipment_form_screen.dart';
+import '../screens/account_screen.dart';
+import '../services/account.dart';
 
 /// Left navigation sidebar displaying the ITStock logo and main routes.
 class AppDrawer extends StatelessWidget {
@@ -101,6 +103,28 @@ class AppDrawer extends StatelessWidget {
             leading: const Icon(Icons.add_circle_outline),
             title: const Text('Ajouter un équipement'),
             onTap: () => _openAddForm(context),
+          ),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.lock_outline),
+            title: const Text('Changer le mot de passe'),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const AccountScreen(change: true),
+                ),
+              );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.logout),
+            title: const Text('Déconnexion'),
+            onTap: () {
+              Navigator.pop(context);
+              Account.logout();
+            },
           ),
         ],
       ),

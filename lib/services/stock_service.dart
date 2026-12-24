@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../config/env.dart';
+import 'account.dart';
 import '../models/assignment.dart';
 import '../models/equipment.dart';
 import '../models/user.dart';
@@ -27,7 +28,7 @@ class StockService {
     final key = Env.supabasePublishableKey;
     return {
       'apikey': key,
-      if (key.startsWith('eyJ')) 'Authorization': 'Bearer $key',
+      'Authorization': 'Bearer ${Account.token}',
       'Content-Type': 'application/json',
       'Prefer': 'return=representation',
     };
